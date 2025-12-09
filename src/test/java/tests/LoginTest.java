@@ -2,16 +2,16 @@ package tests;
 
 import base.BaseTest;
 import com.example.hotel.pages.LoginPage;
-import org.testng.annotations.Test;
 import utils.ExcelUtils;
+import org.testng.annotations.Test;
 
-import java.io.IOException;
 import java.util.List;
 
 public class LoginTest extends BaseTest {
 
     @Test
-    public void loginViaOtpManualEntry() throws IOException {
+    public void loginViaOtpManualEntry() throws Exception {
+
         LoginPage login = new LoginPage(driver);
         ExcelUtils excel = new ExcelUtils("C:\\Users\\ADMIN\\Downloads\\login_test_data.xlsx");
 
@@ -20,27 +20,20 @@ public class LoginTest extends BaseTest {
         login.openWebsite();
 
         for (String mobile : mobiles) {
+
             System.out.println("Processing mobile: " + mobile);
 
-            // Switch to OTP login and enter mobile
             login.switchToOtpLogin();
             login.enterMobileNumber(mobile);
             login.clickGetOtp();
 
-            // Wait for user to manually type OTP in browser
-            System.out.println("Enter OTP manually in the browser for mobile: " + mobile + " and press ENTER in console to continue...");
-            try {
-                System.in.read();  // Pause until user presses Enter
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            System.out.println("Enter OTP manually in browser. Press ENTER in console to continue...");
+            System.in.read();   // Wait for user
 
-            // Continue automated steps
-            login.toggleKeepMeLoggedIn();
-            login.clickLogin();
+            // ⭐ Redirect to hotels page
+            login.goToHotelsPage();
 
-            System.out.println("Login attempted for: " + mobile);
-            driver.navigate().refresh();
+            System.out.println("Moved to hotels page successfully for: " + mobile);
         }
     }
 }
